@@ -1,139 +1,289 @@
-const enUS = {
-  header: {
-    cityTour: "City Tour",
-    transfer: "Transfer",
-    about: "About Me",
-    contact: "Contact",
+import type { Translations } from './types';
+
+const enUS: Translations = {
+  meta: {
+    title: 'David Rio Tour — Tours and Airport Transfers in Rio de Janeiro',
+    description:
+      'David Rio Tour — private tours and airport transfers in Rio de Janeiro. Sunrise + Christ the Redeemer for R$399, Rocinha Favela from R$249, private city tour and Galeão / Santos Dumont transfers. Rated 5.0 on Google.',
   },
-  about: {
-    title: "About Me",
-    paragraph1: "Hello, I'm David, a tour guide with 17 years of experience and a resident of Rio de Janeiro for 37 years.",
-    paragraph2: "With vast experience, I have had the pleasure of serving more than 10 thousand tourists, taking them to the best tourist attractions in this wonderful city.",
-    paragraph3: "Do you want to get to know Rio de Janeiro with comfort, safety and local tips, don't waste time and book your date soon!",
+  nav: {
+    ariaLabel: 'Main navigation',
+    tours: 'Tours',
+    transfer: 'Transfer',
+    reviews: 'Reviews',
+    about: 'About David',
+    faq: 'FAQ',
+    whatsapp: 'WhatsApp',
+    language: 'Language',
   },
-  carousel: {
-    title: "City Tour",
-    cards: [
+  whatsapp: {
+    floatLabel: 'Chat on WhatsApp',
+    general: "Hi, I found you on your website and I'd like information about the tours",
+    sunrise: "Hi, I found you on your website and I'd like to book the Sunrise + Christ the Redeemer tour (R$ 399 per person)",
+    rocinha: "Hi, I found you on your website and I'd like to book the Rocinha Favela Cultural Tour (from R$ 249 per person)",
+    cityTour: "Hi, I found you on your website and I'd like to know more about the private city tour",
+    special: "Hi, I found you on your website and I'd like to plan a special experience (marriage proposal / special occasion)",
+    transferGig: "Hi, I found you on your website and I'd like a quote for a transfer to Galeão Airport (GIG)",
+    transferSdu: "Hi, I found you on your website and I'd like a quote for a transfer to Santos Dumont Airport (SDU)",
+    about: "Hi David! I found you on your website and I'd like some information",
+  },
+  hero: {
+    imageAlt: 'Christ the Redeemer at sunrise, with Sugarloaf Mountain and Guanabara Bay in the background',
+    rating: '5.0 on Google · 186 reviews',
+    titleStart: 'Your Rio de Janeiro tour',
+    titleHighlight: 'starts here',
+    sub: 'Private tours and transfers for up to 6 people, with a licensed guide, pickup at your hotel door and professional photos included on the tours.',
+    ctaTours: 'See tours and prices',
+    ctaWhatsapp: 'Book on WhatsApp',
+    points: ['Licensed guide', 'Hotel pickup', 'Service in PT · EN · ES'],
+  },
+  trust: [
+    { value: '5.0 ★', label: 'Google rating, from 186 reviews' },
+    { value: '17 years', label: 'of taxi and tourism in Rio' },
+    { value: '10,000+', label: 'tourists served' },
+    { value: 'Up to 6', label: 'people per private tour' },
+  ],
+  tours: {
+    title: 'All-inclusive tours, no surprises',
+    intro:
+      'On fixed-price tours, the price per person is right on the card, along with what is included. For the private City Tour, the price depends on the route you put together — ask on WhatsApp and get it right away. You always book directly with David, no middleman.',
+    quickReply: 'Fast reply on WhatsApp',
+    featured: {
+      image: '/assets/site/amanhecer-cristo.jpg',
+      imageAlt: 'Sunrise seen from Mirante Dona Marta, with Sugarloaf Mountain over Guanabara Bay',
+      priceLabel: 'Per person',
+      price: 'R$ 399',
+      per: '/ person',
+      hot: '★ Best seller',
+      chips: ['Duration: half day (morning)', 'Departs before sunrise', 'Ticket included'],
+      title: 'Sunrise + Christ the Redeemer',
+      desc: 'Rio waking up, without the crowds: sunrise at Mirante Dona Marta, then Christ the Redeemer right at opening time — the most beautiful and peaceful time of day.',
+      includes: [
+        'Christ the Redeemer ticket included',
+        'Pickup at your hotel door',
+        'Breakfast',
+        'Photos with a professional camera during the tour',
+        'Licensed guide with the group',
+      ],
+      cta: 'Book this tour',
+      whatsapp: 'sunrise',
+    },
+    others: [
       {
-        image: "/assets/places/Mirante dona marta.JPG",
-        place: "Mirante Dona Marta",
-        state: "Rio de Janeiro",
-        description: "Offers a spectacular view of Guanabara Bay, Sugarloaf Mountain, and Christ the Redeemer, making it one of the best spots to watch the sunset in Rio de Janeiro.",
-        button: "Learn More"
+        image: '/assets/site/rocinha.jpg',
+        imageAlt: 'View of Rocinha Favela, with houses on the hillside and Pedra da Gávea in the background',
+        priceLabel: 'From',
+        price: 'R$ 249',
+        per: '/ person',
+        chips: ['Cultural tour', 'Duration: half day', 'With local residents'],
+        title: 'Rocinha Favela Cultural Tour',
+        desc: 'Rocinha from the inside, with respect and culture: the history, music and real life of the largest favela in Brazil, guided by people who know it.',
+        includes: [
+          'Motorbike ride up through the community',
+          'Samba class and capoeira class',
+          "Visit to a resident's home, with the scale model that tells the favela's story",
+          'Optional professional video of the tour',
+        ],
+        cta: 'Book this tour',
+        whatsapp: 'rocinha',
       },
       {
-        image: "/assets/places/Cristo Redentor.png",
-        place: "Christ the Redeemer",
-        state: "Rio de Janeiro",
-        description: "One of the most iconic monuments in the world, Christ the Redeemer is a 38-meter statue atop Corcovado Mountain, providing stunning views of the city.",
-        button: "Learn More"
+        image: '/assets/site/city-tour.jpg',
+        imageAlt: "Aerial view of Copacabana and Ipanema, with the green sea and Rio's hills in the background",
+        priceLabel: 'Private tour',
+        price: 'On request',
+        chips: ['Up to 6 people', 'Duration: half or full day', 'Flexible itinerary'],
+        title: 'Private Rio City Tour',
+        desc: "Rio's postcard spots at your own pace, in a private car: you pick the stops and David plans the day with you.",
+        includes: [
+          'Private car for up to 6 people',
+          'Pickup at your hotel door',
+          'Licensed guide and professional driver',
+          'Photos during the tour',
+        ],
+        cta: 'Get a quote',
+        whatsapp: 'cityTour',
+      },
+    ],
+  },
+  route: {
+    title: 'Where the City Tour goes',
+    intro: "13 of Rio's most loved spots — combine the stops your way on the private tour.",
+    gallery: [
+      {
+        image: '/assets/site/selaron.jpg',
+        alt: 'Selarón Steps, with colorful tiles and the words Rio de Janeiro on the stairs',
+        caption: 'Selarón Steps',
       },
       {
-        image: "/assets/places/Escadaria Selaron.jpg",
-        place: "Selarón Steps",
-        state: "Rio de Janeiro",
-        description: "Colorful and vibrant, the Selarón Steps are a work of art made from tiles collected from all over the world, located between the neighborhoods of Lapa and Santa Teresa.",
-        button: "Learn More"
+        image: '/assets/site/pao-de-acucar.jpg',
+        alt: 'Sugarloaf Mountain up close, with the cable car lines',
+        caption: 'Sugarloaf Mountain',
       },
       {
-        image: "/assets/places/Arcos da Lapa.jpg",
-        place: "Lapa Arches",
-        state: "Rio de Janeiro",
-        description: "A historic landmark in Rio, the Lapa Arches are an old aqueduct that now serves as a viaduct for trams and is the heart of the city's bohemian nightlife.",
-        button: "Learn More"
+        image: '/assets/site/maracana.jpg',
+        alt: 'Aerial view of Maracanã stadium and the surrounding city',
+        caption: 'Maracanã',
       },
-      {
-        image: "/assets/places/Pão de açucar.jpg",
-        place: "Sugarloaf Mountain",
-        state: "Rio de Janeiro",
-        description: "Comprised of two hills connected by a cable car, Sugarloaf Mountain offers breathtaking panoramic views of the city, the sea, and Guanabara Bay.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Parque lage.jpg",
-        place: "Lage Park",
-        state: "Rio de Janeiro",
-        description: "A beautiful park at the foot of Corcovado, with trails, charming gardens, and a historic mansion that houses the Visual Arts School.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Jardim Botanico.jpg",
-        place: "Botanical Garden",
-        state: "Rio de Janeiro",
-        description: "A tranquil oasis in the city, the Botanical Garden features rich biodiversity, including the famous imperial palm avenue and various plant species.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Arraial do cabo.jpg",
-        place: "Beaches",
-        state: "Rio de Janeiro",
-        description: "Rio's beaches, such as Copacabana, Ipanema, and Barra da Tijuca, are world-renowned for their natural beauty and the vibrant atmosphere of their promenades.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Maracanã.jpg",
-        place: "Maracanã",
-        state: "Rio de Janeiro",
-        description: "One of the most famous stadiums in the world, Maracanã is a temple of football, hosting numerous historic moments in Brazilian sports.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Museu do amanhã.jpg",
-        place: "Museum of Tomorrow",
-        state: "Rio de Janeiro",
-        description: "An innovative and interactive science museum, the Museum of Tomorrow explores the possibilities for humanity's future, located in the modern Porto Maravilha area.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Roda Gigante.jpg",
-        place: "Ferris Wheel",
-        state: "Rio de Janeiro",
-        description: "The Rio Star is one of the largest Ferris wheels in Latin America, offering a unique panoramic view of the city, the port, and Guanabara Bay.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Aquario.jpg",
-        place: "Aquarium (AquaRio)",
-        state: "Rio de Janeiro",
-        description: "The largest aquarium in South America, AquaRio houses various marine species and provides an educational and fascinating experience for all ages.",
-        button: "Learn More"
-      },
-      {
-        image: "/assets/places/Rocinha.jpg",
-        place: "Rocinha Favela",
-        state: "Rio de Janeiro",
-        description: "Experience the vibrant culture and community life in Rocinha, Brazil's largest favela, offering a unique perspective on Rio's diverse urban landscape.",
-        button: "Learn More"
-      },
-      // Adicione mais cards conforme necessário
-    ]
+    ],
+    spots: [
+      'Mirante Dona Marta',
+      'Christ the Redeemer',
+      'Selarón Steps',
+      'Lapa Arches',
+      'Sugarloaf Mountain',
+      'Parque Lage',
+      'Botanical Garden',
+      'South Zone beaches',
+      'Maracanã',
+      'Museum of Tomorrow',
+      'Yup Star Ferris Wheel',
+      'AquaRio',
+      'Rocinha Favela',
+    ],
+  },
+  special: {
+    title: 'Marriage proposal at Christ the Redeemer',
+    text: 'Transportation, tickets and all the planning for the most important moment of your trip — David takes care of everything behind the scenes so you only have to worry about the “yes”. We also put together experiences for birthdays and special occasions.',
+    cta: 'Plan my experience',
   },
   transfer: {
+    title: 'Transfers: arrive and leave stress-free',
+    intro: 'A driver waiting for you at arrivals with a name sign, and a car for up to 6 passengers with luggage.',
     cards: [
       {
-        image:"/assets/places/Transfer.jpg",
-        title: "Transfer for up to 6 passengers",
-        description: "We offer transfer services in vehicles for up to 6 passengers.",
-        button: "Learn More",
+        code: 'GIG',
+        title: 'Galeão Airport',
+        text: 'Arrival or departure transfer between Tom Jobim International Airport (GIG) and your hotel or address in Rio.',
+        includes: ['Meet & greet with a name sign at the airport', 'Up to 6 passengers'],
+        cta: 'GIG quote',
+        whatsapp: 'transferGig',
       },
       {
-        image:"/assets/places/Receptivo.jpg",
-        title: "Airport reception with identification",
-        description: "Arrive with peace of mind! Our team will be waiting with a personalized sign to ensure a quick and comfortable reception, taking you to your destination in complete safety.",
-        button: "Learn More",
-      }
-    ]
+        code: 'SDU',
+        title: 'Santos Dumont Airport',
+        text: 'Arrival or departure transfer between Santos Dumont (SDU) and your hotel or address in Rio, with the same care.',
+        includes: ['Meet & greet with a name sign at the airport', 'Up to 6 passengers'],
+        cta: 'SDU quote',
+        whatsapp: 'transferSdu',
+      },
+    ],
   },
-  orcamento: {
-    title: "Budget",
-    tipoServico: "Type of Service",
-    pontosTuristicos: "Tourist Spots",
-    nome: "Name",
-    origem: "Origin",
-    destino: "Destination",
-    data: "Date",
-    descricao: "Description",
-    submitButton: "Make your budget now",
+  reviews: {
+    title: 'What our customers say',
+    intro: 'Real reviews from people who took the tour, published on Google.',
+    score: '5.0',
+    count: '186 reviews on Google',
+    rateCta: 'Review us on Google',
+    source: 'Google review · translated',
+    items: [
+      {
+        quote: 'Everything was spectacular. David was an excellent host, very punctual, attentive and always willing to help.',
+        name: 'Maria Alejandra Peñaranda',
+      },
+      {
+        quote: 'David is a wonderful person. Patient, polite and helpful. I highly recommend his work.',
+        name: 'Giovana Santos',
+      },
+      { quote: 'Simply the best tourism service in Rio de Janeiro.', name: 'José' },
+      { quote: 'In Rio, this is the guy. 100% trustworthy.', name: 'Matheus Garcia' },
+      { quote: 'Excellent guide, polite and attentive. Highly recommended.', name: 'Kelly Costa Dória' },
+    ],
+    footnote: 'Of the 186 reviews on Google, 185 are 5 stars.',
+  },
+  about: {
+    imageAlt: 'Christ the Redeemer seen from behind at sunrise, overlooking Guanabara Bay',
+    title: "Hi, I'm David!",
+    paragraph1:
+      "I've lived in Rio de Janeiro for 37 years and have worked in taxi and tourism for 17. I've welcomed more than 10,000 tourists — and I treat every tour like the first one: punctuality, safety and the best photos of your trip.",
+    paragraph2Before: "I'm a licensed guide and professional driver. On Instagram,",
+    paragraph2After: "shows Rio from above, with drone videos of the places you'll visit.",
+    facts: [
+      { value: '17 years', label: 'of tourism experience' },
+      { value: '10,000+', label: 'tourists served' },
+      { value: 'Licensed guide', label: 'and professional driver' },
+      { value: 'PT · EN · ES', label: 'service in 3 languages' },
+    ],
+    follow: 'Follow @davidriotour',
+    talk: 'Talk to David',
+  },
+  form: {
+    title: 'Get your quote in 1 minute',
+    intro:
+      'Fill it in and send: the message arrives ready on David’s WhatsApp, with everything he needs to reply with price and availability.',
+    service: 'Service',
+    services: [
+      { value: 'Sunrise + Christ the Redeemer (R$ 399 per person)', label: 'Sunrise + Christ the Redeemer — R$ 399/person' },
+      {
+        value: 'Rocinha Favela Cultural Tour (from R$ 249 per person)',
+        label: 'Rocinha Favela Cultural Tour — from R$ 249/person',
+      },
+      { value: 'Private City Tour', label: 'Private City Tour' },
+      { value: 'Transfer — Galeão Airport (GIG)', label: 'Transfer — Galeão Airport (GIG)' },
+      { value: 'Transfer — Santos Dumont Airport (SDU)', label: 'Transfer — Santos Dumont Airport (SDU)' },
+      { value: 'Special experience / other', label: 'Special experience / other' },
+    ],
+    name: 'Your name',
+    namePlaceholder: 'What should I call you?',
+    date: 'Preferred date',
+    people: 'Number of people',
+    peopleMore: 'More than 6',
+    message: 'Message (optional)',
+    messagePlaceholder: "E.g.: your hotel, flight time, a stop you don't want to miss…",
+    submit: 'Send on WhatsApp',
+    note: 'No commitment: you only book if you like the offer.',
+    output: {
+      greeting: "Hi, I found you on your website and I'd like a quote!",
+      service: 'Service',
+      name: 'Name',
+      date: 'Date',
+      people: 'People',
+      message: 'Message',
+    },
+  },
+  faq: {
+    title: 'Frequently asked questions',
+    items: [
+      {
+        q: 'Do you pick up at the hotel?',
+        a: 'Yes. For tours and transfers, pickup is at the door of your hotel or address in Rio — just let us know when booking on WhatsApp.',
+      },
+      {
+        q: 'Is the Christ the Redeemer ticket included in the Sunrise tour?',
+        a: 'Yes. The R$ 399 per person already includes the Christ the Redeemer ticket, transportation with hotel pickup, breakfast, a licensed guide and photos with a professional camera.',
+      },
+      {
+        q: 'Why does the sunrise tour leave so early?',
+        a: 'So you can watch the sunrise at Mirante Dona Marta and reach Christ the Redeemer right at opening time, before the midday crowds — the best light for photos and the most peaceful visit.',
+      },
+      {
+        q: 'How many people fit on the private tour and transfer?',
+        a: 'Up to 6 people, for both the private City Tour and transfers. For larger groups, message David on WhatsApp and he will put together the best option.',
+      },
+      {
+        q: 'How do I book and pay?',
+        a: 'You book on WhatsApp, directly with David. He confirms the date, pickup time and the payment and cancellation terms for your tour, all in writing before you book.',
+      },
+      {
+        q: 'Do you speak other languages?',
+        a: 'Yes: Portuguese, English and Spanish. Just message on WhatsApp in the language you prefer.',
+      },
+    ],
+  },
+  footer: {
+    tagline: 'Private tours and transfers in Rio de Janeiro, with a licensed guide and a 5.0 rating on Google.',
+    toursTitle: 'Tours',
+    tours: [
+      { label: 'Sunrise + Christ — R$ 399', href: '#passeios' },
+      { label: 'Rocinha Favela — from R$ 249', href: '#passeios' },
+      { label: 'Private City Tour', href: '#passeios' },
+      { label: 'GIG and SDU transfers', href: '#transfer' },
+    ],
+    contactTitle: 'Contact',
+    whatsapp: 'WhatsApp',
+    instagram: 'Instagram',
+    google: 'Google reviews: 5.0 ★',
+    base: 'Rio de Janeiro, Brazil · Licensed guide and professional driver',
   },
 };
 

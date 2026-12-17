@@ -1,138 +1,289 @@
-const esES = {
-  header: {
-    cityTour: "City Tour",
-    transfer: "Transfer",
-    about: "Sobre mí",
-    contact: "Contacto",
+import type { Translations } from './types';
+
+const esES: Translations = {
+  meta: {
+    title: 'David Rio Tour — Paseos y Traslados en Río de Janeiro',
+    description:
+      'David Rio Tour — paseos privados y traslados en Río de Janeiro. Amanecer + Cristo Redentor por R$399, Favela Rocinha desde R$249, city tour privado y traslados Galeão y Santos Dumont. Nota 5,0 en Google.',
   },
-  about: {
-    title: "Sobre mí",
-    paragraph1: "Hola soy David! Trabajo en taxis y servicios turísticos desde hace 17 años y vivo en Río de Janeiro desde hace 37 años.",
-    paragraph2: "Con amplia experiencia, he tenido el placer de atender a más de 10 mil turistas, llevándolos a los mejores atractivos turísticos de esta maravillosa ciudad.",
-    paragraph3: "Quieres conocer Río de Janeiro con comodidad, seguridad y consejos locales, no pierdas tiempo y reserva tu fecha pronto!",
+  nav: {
+    ariaLabel: 'Navegación principal',
+    tours: 'Paseos',
+    transfer: 'Traslados',
+    reviews: 'Opiniones',
+    about: 'Sobre David',
+    faq: 'Preguntas',
+    whatsapp: 'WhatsApp',
+    language: 'Idioma',
   },
-  carousel: {
-    title: "City Tour",
-    cards: [
+  whatsapp: {
+    floatLabel: 'Hablar por WhatsApp',
+    general: 'Hola, vengo del sitio web y quiero información sobre los paseos',
+    sunrise: 'Hola, vengo del sitio web y quiero reservar el Amanecer + Cristo Redentor (R$ 399 por persona)',
+    rocinha: 'Hola, vengo del sitio web y quiero reservar el tour Favela Rocinha Cultural (desde R$ 249 por persona)',
+    cityTour: 'Hola, vengo del sitio web y quiero saber más sobre el city tour privado',
+    special: 'Hola, vengo del sitio web y quiero organizar una experiencia especial (pedida de mano / fecha especial)',
+    transferGig: 'Hola, vengo del sitio web y quiero un presupuesto de traslado al Aeropuerto de Galeão (GIG)',
+    transferSdu: 'Hola, vengo del sitio web y quiero un presupuesto de traslado al Aeropuerto Santos Dumont (SDU)',
+    about: '¡Hola, David! Vengo del sitio web y quiero información',
+  },
+  hero: {
+    imageAlt: 'Cristo Redentor al amanecer, con el Pan de Azúcar y la Bahía de Guanabara al fondo',
+    rating: '5,0 en Google · 186 opiniones',
+    titleStart: 'Tu paseo por Río de Janeiro',
+    titleHighlight: 'empieza aquí',
+    sub: 'Tour privado y traslados para hasta 6 personas, con guía acreditado, recogida en la puerta de tu hotel y fotos profesionales incluidas en los paseos.',
+    ctaTours: 'Ver paseos y precios',
+    ctaWhatsapp: 'Reservar por WhatsApp',
+    points: ['Guía acreditado', 'Recogida en tu hotel', 'Atención en PT · EN · ES'],
+  },
+  trust: [
+    { value: '5,0 ★', label: 'nota en Google, con 186 opiniones' },
+    { value: '17 años', label: 'de taxi y turismo en Río' },
+    { value: '+10 mil', label: 'turistas atendidos' },
+    { value: 'Hasta 6', label: 'personas por tour privado' },
+  ],
+  tours: {
+    title: 'Paseos con todo incluido, sin sorpresas',
+    intro:
+      'En los paseos de precio cerrado, el valor por persona ya está en la tarjeta, junto con lo que incluye. En el City Tour privado, el precio depende del itinerario que armes — pídelo por WhatsApp y recíbelo al momento. La reserva es siempre directa con David, sin intermediarios.',
+    quickReply: 'Respuesta rápida por WhatsApp',
+    featured: {
+      image: '/assets/site/amanhecer-cristo.jpg',
+      imageAlt: 'Amanecer visto desde el Mirante Dona Marta, con el Pan de Azúcar sobre la Bahía de Guanabara',
+      priceLabel: 'Por persona',
+      price: 'R$ 399',
+      per: '/ persona',
+      hot: '★ Más vendido',
+      chips: ['Duración: medio día (mañana)', 'Salida antes del amanecer', 'Entrada incluida'],
+      title: 'Amanecer + Cristo Redentor',
+      desc: 'Río despertando, sin multitudes: el amanecer en el Mirante Dona Marta y, enseguida, el Cristo Redentor justo a la apertura — el horario más bonito y tranquilo del día.',
+      includes: [
+        'Entrada al Cristo Redentor incluida',
+        'Recogida en la puerta de tu hotel',
+        'Desayuno',
+        'Fotos con cámara profesional durante el paseo',
+        'Guía acreditado acompañando al grupo',
+      ],
+      cta: 'Reservar este paseo',
+      whatsapp: 'sunrise',
+    },
+    others: [
       {
-        image: "/assets/places/Mirante dona marta.JPG",
-        place: "Mirante dona Marta",
-        state: "Rio de Janeiro",
-        description: "Ofrece una vista espectacular de la Bahía de Guanabara, el Pan de Azúcar y el Cristo Redentor, siendo uno de los mejores puntos para ver el atardecer en Río de Janeiro.",
-        button: "Saber Más"
+        image: '/assets/site/rocinha.jpg',
+        imageAlt: 'Vista de la Favela Rocinha, con las casas en el cerro y la Pedra da Gávea al fondo',
+        priceLabel: 'Desde',
+        price: 'R$ 249',
+        per: '/ persona',
+        chips: ['Tour cultural', 'Duración: medio día', 'Con vecinos'],
+        title: 'Favela Rocinha Cultural',
+        desc: 'La Rocinha por dentro, con respeto y cultura: historia, música y la vida real de la favela más grande de Brasil, guiada por quien la conoce.',
+        includes: [
+          'Subida en moto por la comunidad',
+          'Clase de samba y clase de capoeira',
+          'Visita a la casa de un vecino, con la maqueta que cuenta la historia de la favela',
+          'Video profesional del paseo como opcional',
+        ],
+        cta: 'Reservar este paseo',
+        whatsapp: 'rocinha',
       },
       {
-        image: "/assets/places/Cristo Redentor.png",
-        place: "Cristo redentor ",
-        state: "Rio de Janeiro",
-        description: "Uno de los monumentos más icónicos del mundo, el Cristo Redentor es una estatua de 38 metros en la cima del Corcovado, que ofrece impresionantes vistas de la ciudad.",
-        button: "Saber Más"
+        image: '/assets/site/city-tour.jpg',
+        imageAlt: 'Vista aérea de Copacabana e Ipanema, con el mar verde y los cerros de Río al fondo',
+        priceLabel: 'Tour privado',
+        price: 'A consultar',
+        chips: ['Hasta 6 personas', 'Duración: medio día o día completo', 'Itinerario flexible'],
+        title: 'City Tour Privado por Río',
+        desc: 'Las postales de Río a tu ritmo, en auto privado: tú eliges las paradas y David arma el itinerario del día contigo.',
+        includes: [
+          'Auto privado para hasta 6 personas',
+          'Recogida en la puerta de tu hotel',
+          'Guía acreditado y conductor profesional',
+          'Fotos durante el paseo',
+        ],
+        cta: 'Pedir presupuesto',
+        whatsapp: 'cityTour',
+      },
+    ],
+  },
+  route: {
+    title: 'Por dónde pasa el City Tour',
+    intro: '13 de los lugares más queridos de Río — combina las paradas a tu manera en el tour privado.',
+    gallery: [
+      {
+        image: '/assets/site/selaron.jpg',
+        alt: 'Escalera Selarón, con sus azulejos de colores y el nombre Rio de Janeiro en los escalones',
+        caption: 'Escalera Selarón',
       },
       {
-        image: "/assets/places/Escadaria Selaron.jpg",
-        place: "Escadaria selaron",
-        state: "Rio de Janeiro",
-        description: "Colorida y vibrante, la Escalera de Selarón es una obra de arte hecha con azulejos de todo el mundo, ubicada entre los barrios de Lapa y Santa Teresa.",
-        button: "Saber Más"
+        image: '/assets/site/pao-de-acucar.jpg',
+        alt: 'Pan de Azúcar visto de cerca, con los cables del teleférico',
+        caption: 'Pan de Azúcar',
       },
       {
-        image: "/assets/places/Arcos da Lapa.jpg",
-        place: "Arcos da lapa",
-        state: "Rio de Janeiro",
-        description: "Un punto de referencia histórico en Río, los Arcos de Lapa son un antiguo acueducto que ahora sirve como viaducto para tranvías y es el corazón de la vida nocturna bohemia de la ciudad.",
-        button: "Saber Más"
+        image: '/assets/site/maracana.jpg',
+        alt: 'Vista aérea del estadio Maracanã y de la ciudad alrededor',
+        caption: 'Maracanã',
       },
-      {
-        image: "/assets/places/Pão de açucar.jpg",
-        place: "Pão de Açúcar",
-        state: "Rio de Janeiro",
-        description: "Compuesto por dos colinas conectadas por un teleférico, el Pan de Azúcar ofrece vistas panorámicas impresionantes de la ciudad, el mar y la Bahía de Guanabara.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Parque lage.jpg",
-        place: "Parque lage",
-        state: "Rio de Janeiro",
-        description: "Un hermoso parque a los pies del Corcovado, con senderos, jardines encantadores y un palacete histórico que alberga la Escuela de Artes Visuales.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Jardim Botanico.jpg",
-        place: "Jardim botânico",
-        state: "Rio de Janeiro",
-        description: "Un oasis de tranquilidad en la ciudad, el Jardín Botánico cuenta con una rica biodiversidad, incluida la famosa alameda de palmeras imperiales y diversas especies de plantas.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Arraial do cabo.jpg",
-        place: "Praias",
-        state: "Rio de Janeiro",
-        description: "Las playas de Río, como Copacabana, Ipanema y Barra da Tijuca, son mundialmente famosas por su belleza natural y la vibrante atmósfera de sus paseos.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Maracanã.jpg",
-        place: "Maracanã",
-        state: "Rio de Janeiro",
-        description: "Uno de los estadios más famosos del mundo, Maracaná es un templo del fútbol, que ha sido testigo de numerosos momentos históricos del deporte brasileño.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Museu do amanhã.jpg",
-        place: "Museu do amanhã",
-        state: "Rio de Janeiro",
-        description: "Un museo de ciencias innovador e interactivo, el Museo del Mañana explora las posibilidades para el futuro de la humanidad, ubicado en la moderna zona de Porto Maravilha.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Roda Gigante.jpg",
-        place: "Roda gigante",
-        state: "Rio de Janeiro",
-        description: "La Rio Star es una de las ruedas de la fortuna más grandes de América Latina, que ofrece una vista panorámica única de la ciudad, el puerto y la Bahía de Guanabara.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Aquario.jpg",
-        place: "Aquário",
-        state: "Rio de Janeiro",
-        description: "El acuario más grande de América del Sur, el AquaRio alberga diversas especies marinas y ofrece una experiencia educativa y fascinante para todas las edades.",
-        button: "Saber Más"
-      },
-      {
-        image: "/assets/places/Rocinha.jpg",
-        place: "Favela da Rocinha",
-        state: "Rio de Janeiro",
-        description: "Experimente la vibrante cultura y vida comunitaria en Rocinha, la favela más grande de Brasil, ofreciendo una perspectiva única del diverso paisaje urbano de Río.",
-        button: "Saber Más"
-      },
-    ]
+    ],
+    spots: [
+      'Mirante Dona Marta',
+      'Cristo Redentor',
+      'Escalera Selarón',
+      'Arcos de Lapa',
+      'Pan de Azúcar',
+      'Parque Lage',
+      'Jardín Botánico',
+      'Playas de la Zona Sur',
+      'Maracanã',
+      'Museo del Mañana',
+      'Noria Yup Star',
+      'AquaRio',
+      'Favela da Rocinha',
+    ],
+  },
+  special: {
+    title: 'Pedida de mano en el Cristo Redentor',
+    text: 'Transporte, entradas y toda la organización del momento más importante del viaje — David se encarga de todo detrás de escena para que solo te preocupes por el “sí”. También organizamos experiencias para cumpleaños y fechas especiales.',
+    cta: 'Organizar mi experiencia',
   },
   transfer: {
+    title: 'Traslados: llega y sal sin estrés',
+    intro: 'Un conductor esperándote en la llegada, con cartel de identificación, y auto para hasta 6 pasajeros con equipaje.',
     cards: [
       {
-        image:"/assets/places/Transfer.jpg",
-        title: "Transfer para hasta 6 pasajeros",
-        description: "Ofrecemos servicio de transfer en vehículos para hasta 6 pasajeros.",
-        button: "Saber más",
+        code: 'GIG',
+        title: 'Aeropuerto de Galeão',
+        text: 'Traslado de llegada o salida entre el Aeropuerto Internacional Tom Jobim (GIG) y tu hotel o dirección en Río.',
+        includes: ['Recepción con cartel de identificación en el aeropuerto', 'Hasta 6 pasajeros'],
+        cta: 'Presupuesto GIG',
+        whatsapp: 'transferGig',
       },
       {
-        image:"/assets/places/Receptivo.jpg",
-        title: "Recepción con identificación en el aeropuerto",
-        description: "¡Llegue con tranquilidad! Nuestro equipo estará esperando con un cartel personalizado para garantizar una recepción rápida y cómoda, llevándole a su destino con total seguridad.",
-        button: "Saber más",
-      }
-    ]
+        code: 'SDU',
+        title: 'Aeropuerto Santos Dumont',
+        text: 'Traslado de llegada o salida entre el Santos Dumont (SDU) y tu hotel o dirección en Río, con el mismo cuidado.',
+        includes: ['Recepción con cartel de identificación en el aeropuerto', 'Hasta 6 pasajeros'],
+        cta: 'Presupuesto SDU',
+        whatsapp: 'transferSdu',
+      },
+    ],
   },
-  orcamento: {
-    title: "Presupuesto",
-    tipoServico: "Tipo de Servicio",
-    pontosTuristicos: "Puntos Turísticos",
-    nome: "Nombre",
-    origem: "Origen",
-    destino: "Destino",
-    data: "Fecha",
-    descricao: "Descripción",
-    submitButton: "Haz tu presupuesto ahora",
+  reviews: {
+    title: 'Lo que dicen los clientes',
+    intro: 'Opiniones reales de quienes ya hicieron el paseo, publicadas en Google.',
+    score: '5,0',
+    count: '186 opiniones en Google',
+    rateCta: 'Opinar en Google',
+    source: 'Opinión en Google · traducida',
+    items: [
+      {
+        quote: 'Todo fue espectacular. David fue un anfitrión excelente, muy puntual, atento y siempre dispuesto a ayudar.',
+        name: 'Maria Alejandra Peñaranda',
+      },
+      {
+        quote: 'David es una persona maravillosa. Paciente, educado y servicial. Recomiendo muchísimo el trabajo de este profesional.',
+        name: 'Giovana Santos',
+      },
+      { quote: 'Simplemente la mejor atención turística que hay en Río de Janeiro.', name: 'José' },
+      { quote: 'En Río, este es el indicado. Confianza 100%.', name: 'Matheus Garcia' },
+      { quote: 'Excelente guía, educado, atento. Muy recomendado.', name: 'Kelly Costa Dória' },
+    ],
+    footnote: 'De las 186 opiniones en Google, 185 son de 5 estrellas.',
+  },
+  about: {
+    imageAlt: 'Cristo Redentor de espaldas al amanecer, mirando hacia la Bahía de Guanabara',
+    title: '¡Hola, soy David!',
+    paragraph1:
+      'Vivo en Río de Janeiro hace 37 años y trabajo con taxi y turismo hace 17. Ya atendí a más de 10 mil turistas — y trato cada paseo como si fuera el primero: puntualidad, seguridad y las mejores fotos de tu viaje.',
+    paragraph2Before: 'Soy guía acreditado y conductor profesional. En Instagram,',
+    paragraph2After: 'muestra Río desde arriba, con videos de dron de los lugares por donde vas a pasar.',
+    facts: [
+      { value: '17 años', label: 'de experiencia en turismo' },
+      { value: '+10 mil', label: 'turistas atendidos' },
+      { value: 'Guía acreditado', label: 'y conductor profesional' },
+      { value: 'PT · EN · ES', label: 'atención en 3 idiomas' },
+    ],
+    follow: 'Seguir a @davidriotour',
+    talk: 'Hablar con David',
+  },
+  form: {
+    title: 'Pide tu presupuesto en 1 minuto',
+    intro:
+      'Completa y envía: el mensaje llega listo al WhatsApp de David, con todo lo que necesita para responderte con el precio y la disponibilidad.',
+    service: 'Tipo de servicio',
+    services: [
+      { value: 'Amanecer + Cristo Redentor (R$ 399 por persona)', label: 'Amanecer + Cristo Redentor — R$ 399/persona' },
+      {
+        value: 'Favela Rocinha Cultural (desde R$ 249 por persona)',
+        label: 'Favela Rocinha Cultural — desde R$ 249/persona',
+      },
+      { value: 'City Tour Privado', label: 'City Tour Privado' },
+      { value: 'Traslado — Aeropuerto de Galeão (GIG)', label: 'Traslado — Aeropuerto de Galeão (GIG)' },
+      { value: 'Traslado — Aeropuerto Santos Dumont (SDU)', label: 'Traslado — Aeropuerto Santos Dumont (SDU)' },
+      { value: 'Experiencia especial / otro', label: 'Experiencia especial / otro' },
+    ],
+    name: 'Tu nombre',
+    namePlaceholder: '¿Cómo te llamo?',
+    date: 'Fecha deseada',
+    people: 'Cantidad de personas',
+    peopleMore: 'Más de 6',
+    message: 'Mensaje (opcional)',
+    messagePlaceholder: 'Ej.: hotel donde te alojas, horario del vuelo, alguna parada que no te quieres perder…',
+    submit: 'Enviar por WhatsApp',
+    note: 'Sin compromiso: solo reservas si te gusta la propuesta.',
+    output: {
+      greeting: '¡Hola, vengo del sitio web y quiero un presupuesto!',
+      service: 'Servicio',
+      name: 'Nombre',
+      date: 'Fecha',
+      people: 'Personas',
+      message: 'Mensaje',
+    },
+  },
+  faq: {
+    title: 'Preguntas frecuentes',
+    items: [
+      {
+        q: '¿Me recogen en el hotel?',
+        a: 'Sí. En los paseos y en los traslados, la recogida es en la puerta de tu hotel o dirección en Río — solo indícalo al reservar por WhatsApp.',
+      },
+      {
+        q: '¿La entrada al Cristo está incluida en el Amanecer + Cristo?',
+        a: 'Sí. Los R$ 399 por persona ya incluyen la entrada al Cristo Redentor, el transporte con recogida en el hotel, el desayuno, el guía acreditado y las fotos con cámara profesional.',
+      },
+      {
+        q: '¿Por qué el paseo del amanecer sale tan temprano?',
+        a: 'Para que veas el amanecer en el Mirante Dona Marta y llegues al Cristo justo a la apertura, sin las multitudes del mediodía — es la luz más bonita para las fotos y la visita más tranquila.',
+      },
+      {
+        q: '¿Cuántas personas caben en el tour privado y en el traslado?',
+        a: 'Hasta 6 personas, tanto en el City Tour privado como en el traslado. Para grupos más grandes, escribe a David por WhatsApp y él arma la mejor opción.',
+      },
+      {
+        q: '¿Cómo reservo y cómo pago?',
+        a: 'La reserva se hace por WhatsApp, directo con David. Allí él confirma la fecha, el horario de recogida y las condiciones de pago y cancelación de tu paseo, todo por escrito antes de que cierres.',
+      },
+      {
+        q: '¿Atienden en otros idiomas?',
+        a: 'Sí: portugués, inglés y español. Solo escribe por WhatsApp en el idioma que prefieras.',
+      },
+    ],
+  },
+  footer: {
+    tagline: 'Paseos privados y traslados en Río de Janeiro, con guía acreditado y nota 5,0 en Google.',
+    toursTitle: 'Paseos',
+    tours: [
+      { label: 'Amanecer + Cristo — R$ 399', href: '#passeios' },
+      { label: 'Favela Rocinha — desde R$ 249', href: '#passeios' },
+      { label: 'City Tour Privado', href: '#passeios' },
+      { label: 'Traslados GIG y SDU', href: '#transfer' },
+    ],
+    contactTitle: 'Contacto',
+    whatsapp: 'WhatsApp',
+    instagram: 'Instagram',
+    google: 'Opiniones en Google: 5,0 ★',
+    base: 'Río de Janeiro, Brasil · Guía acreditado y conductor profesional',
   },
 };
 

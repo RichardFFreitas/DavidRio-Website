@@ -1,139 +1,289 @@
-const ptBR = {
-  header: {
-    cityTour: "City Tour",
-    transfer: "Transfer",
-    about: "Sobre mim",
-    contact: "Contato",
+import type { Translations } from './types';
+
+const ptBR: Translations = {
+  meta: {
+    title: 'David Rio Tour — Passeios e Transfer no Rio de Janeiro',
+    description:
+      'David Rio Tour — passeios privados e transfer no Rio de Janeiro. Amanhecer no Cristo Redentor por R$399, Favela Rocinha a partir de R$249, city tour privado e transfer Galeão e Santos Dumont. Nota 5,0 no Google.',
   },
-  about: {
-    title: "Sobre mim",
-    paragraph1: "Olá, eu sou o David! Trabalho com serviços de táxi e turismo há 17 anos e moro no Rio de Janeiro há 37 anos.",
-    paragraph2: "Com uma vasta experiência, já tive o prazer de atender mais de 10 mil turistas, levando-os aos melhores pontos turísticos dessa cidade maravilhosa.",
-    paragraph3: "Você quer conhecer o Rio de Janeiro com conforto, segurança e dicas locais, não perca tempo e agende logo sua data!",
+  nav: {
+    ariaLabel: 'Navegação principal',
+    tours: 'Passeios',
+    transfer: 'Transfer',
+    reviews: 'Avaliações',
+    about: 'Sobre o David',
+    faq: 'Dúvidas',
+    whatsapp: 'WhatsApp',
+    language: 'Idioma',
   },
-  carousel: {
-    title: "City Tour",
-    cards: [
+  whatsapp: {
+    floatLabel: 'Conversar no WhatsApp',
+    general: 'Oi, vim pelo site e quero informações sobre os passeios',
+    sunrise: 'Oi, vim pelo site e quero reservar o Amanhecer + Cristo (R$ 399 por pessoa)',
+    rocinha: 'Oi, vim pelo site e quero reservar o tour Favela Rocinha Cultural (a partir de R$ 249 por pessoa)',
+    cityTour: 'Oi, vim pelo seu site e gostaria de saber mais sobre o city tour',
+    special: 'Oi, vim pelo site e quero montar uma experiência especial (pedido de casamento / data especial)',
+    transferGig: 'Oi, vim pelo site e quero um orçamento de transfer para o Aeroporto do Galeão (GIG)',
+    transferSdu: 'Oi, vim pelo site e quero um orçamento de transfer para o Aeroporto Santos Dumont (SDU)',
+    about: 'Oi, David! Vim pelo site e quero informações',
+  },
+  hero: {
+    imageAlt: 'Cristo Redentor ao amanhecer, com o Pão de Açúcar e a Baía de Guanabara ao fundo',
+    rating: '5,0 no Google · 186 avaliações',
+    titleStart: 'Seu passeio pelo Rio de Janeiro',
+    titleHighlight: 'começa aqui',
+    sub: 'Tour privado e transfer para até 6 pessoas, com guia credenciado, busca na porta do seu hotel e fotos profissionais incluídas nos passeios.',
+    ctaTours: 'Ver passeios e preços',
+    ctaWhatsapp: 'Reservar pelo WhatsApp',
+    points: ['Guia credenciado', 'Busca no seu hotel', 'Atendimento em PT · EN · ES'],
+  },
+  trust: [
+    { value: '5,0 ★', label: 'nota no Google, em 186 avaliações' },
+    { value: '17 anos', label: 'de táxi e turismo no Rio' },
+    { value: '+10 mil', label: 'turistas atendidos' },
+    { value: 'Até 6', label: 'pessoas por tour privado' },
+  ],
+  tours: {
+    title: 'Passeios com tudo incluso, sem surpresa',
+    intro:
+      'Nos passeios de valor fechado, o preço por pessoa já está no card, com o que está incluso. No City Tour privado, o valor sai do roteiro que você montar — peça no WhatsApp e receba na hora. A reserva é sempre direto com o David, sem intermediário.',
+    quickReply: 'Resposta rápida no WhatsApp',
+    featured: {
+      image: '/assets/site/amanhecer-cristo.jpg',
+      imageAlt: 'Nascer do sol visto do Mirante Dona Marta, com o Pão de Açúcar sobre a Baía de Guanabara',
+      priceLabel: 'Por pessoa',
+      price: 'R$ 399',
+      per: '/ pessoa',
+      hot: '★ Mais vendido',
+      chips: ['Duração: meio período (manhã)', 'Saída antes do amanhecer', 'Ingresso incluso'],
+      title: 'Amanhecer + Cristo Redentor',
+      desc: 'O Rio acordando, sem multidão: nascer do sol no Mirante Dona Marta e, em seguida, o Cristo Redentor logo na abertura — o horário mais bonito e tranquilo do dia.',
+      includes: [
+        'Ingresso do Cristo Redentor incluso',
+        'Busca na porta do seu hotel',
+        'Café da manhã',
+        'Fotos com câmera profissional durante o passeio',
+        'Guia credenciado acompanhando o grupo',
+      ],
+      cta: 'Reservar este passeio',
+      whatsapp: 'sunrise',
+    },
+    others: [
       {
-        image: "/assets/places/Mirante dona marta.JPG",
-        place: "Mirante dona Marta",
-        state: "Rio de Janeiro",
-        description: "Oferece uma vista espetacular da Baía de Guanabara, do Pão de Açúcar e do Cristo Redentor, sendo um dos melhores pontos para apreciar o pôr do sol no Rio de Janeiro.",
-        button: "Saiba Mais"
+        image: '/assets/site/rocinha.jpg',
+        imageAlt: 'Vista da Favela Rocinha, com as casas no morro e a Pedra da Gávea ao fundo',
+        priceLabel: 'A partir de',
+        price: 'R$ 249',
+        per: '/ pessoa',
+        chips: ['Tour cultural', 'Duração: meio período', 'Com moradores'],
+        title: 'Favela Rocinha Cultural',
+        desc: 'A Rocinha por dentro, com respeito e cultura: história, música e a vida real da maior favela do Brasil, guiada por quem conhece.',
+        includes: [
+          'Subida de moto pela comunidade',
+          'Aula de samba e aula de capoeira',
+          'Visita à casa de um morador, com a maquete que conta a história da favela',
+          'Vídeo profissional do passeio como opcional',
+        ],
+        cta: 'Reservar este passeio',
+        whatsapp: 'rocinha',
       },
       {
-        image: "/assets/places/Cristo Redentor.png",
-        place: "Cristo redentor ",
-        state: "Rio de Janeiro",
-        description: "Um dos monumentos mais icônicos do mundo, o Cristo Redentor é uma estátua de 38 metros no topo do Corcovado, proporcionando uma vista deslumbrante da cidade.",
-        button: "Saiba Mais"
+        image: '/assets/site/city-tour.jpg',
+        imageAlt: 'Vista aérea de Copacabana e Ipanema, com o mar verde e os morros do Rio ao fundo',
+        priceLabel: 'Tour privado',
+        price: 'Sob consulta',
+        chips: ['Até 6 pessoas', 'Duração: meio dia ou dia inteiro', 'Roteiro flexível'],
+        title: 'City Tour Privado pelo Rio',
+        desc: 'Os cartões-postais do Rio no seu ritmo, em carro privado: você escolhe as paradas e o David monta o roteiro do dia com você.',
+        includes: [
+          'Carro privado para até 6 pessoas',
+          'Busca na porta do seu hotel',
+          'Guia credenciado e motorista profissional',
+          'Fotos durante o passeio',
+        ],
+        cta: 'Pedir orçamento',
+        whatsapp: 'cityTour',
+      },
+    ],
+  },
+  route: {
+    title: 'Por onde o City Tour passa',
+    intro: '13 pontos entre os mais amados do Rio — combine as paradas do seu jeito no tour privado.',
+    gallery: [
+      {
+        image: '/assets/site/selaron.jpg',
+        alt: 'Escadaria Selarón, com seus azulejos coloridos e o nome Rio de Janeiro nos degraus',
+        caption: 'Escadaria Selarón',
       },
       {
-        image: "/assets/places/Escadaria Selaron.jpg",
-        place: "Escadaria selaron",
-        state: "Rio de Janeiro",
-        description: "Colorida e vibrante, a Escadaria Selarón é uma obra de arte feita de azulejos de várias partes do mundo, localizada entre os bairros da Lapa e Santa Teresa.",
-        button: "Saiba Mais"
+        image: '/assets/site/pao-de-acucar.jpg',
+        alt: 'Pão de Açúcar visto de perto, com os cabos do bondinho',
+        caption: 'Pão de Açúcar',
       },
       {
-        image: "/assets/places/Arcos da Lapa.jpg",
-        place: "Arcos da lapa",
-        state: "Rio de Janeiro",
-        description: "Um dos marcos históricos do Rio, os Arcos da Lapa são um antigo aqueduto que agora serve como viaduto para bondes, além de ser o coração da vida noturna boêmia da cidade.",
-        button: "Saiba Mais"
+        image: '/assets/site/maracana.jpg',
+        alt: 'Vista aérea do estádio do Maracanã e da cidade ao redor',
+        caption: 'Maracanã',
       },
-      {
-        image: "/assets/places/Pão de açucar.jpg",
-        place: "Pão de Açúcar",
-        state: "Rio de Janeiro",
-        description: "Composto por dois morros conectados por um teleférico, o Pão de Açúcar oferece vistas panorâmicas deslumbrantes da cidade, do mar e da Baía de Guanabara.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Parque lage.jpg",
-        place: "Parque lage",
-        state: "Rio de Janeiro",
-        description: "Um belíssimo parque aos pés do Corcovado, com trilhas, jardins encantadores e um palacete histórico que abriga a Escola de Artes Visuais.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Jardim Botanico.jpg",
-        place: "Jardim botânico",
-        state: "Rio de Janeiro",
-        description: "Um oásis de tranquilidade no meio da cidade, o Jardim Botânico possui uma rica biodiversidade, incluindo a famosa alameda de palmeiras imperiais e diversas espécies de plantas.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Arraial do cabo.jpg",
-        place: "Praias",
-        state: "Rio de Janeiro",
-        description: "As praias do Rio, como Copacabana, Ipanema e Barra da Tijuca, são mundialmente famosas por sua beleza natural e pela vibração de seus calçadões.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Maracanã.jpg",
-        place: "Maracanã",
-        state: "Rio de Janeiro",
-        description: "Um dos estádios mais famosos do mundo, o Maracanã é um templo do futebol, tendo sediado diversos momentos históricos do esporte brasileiro.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Museu do amanhã.jpg",
-        place: "Museu do amanhã",
-        state: "Rio de Janeiro",
-        description: "Um museu de ciências inovador e interativo, o Museu do Amanhã explora as possibilidades para o futuro da humanidade, localizado na moderna região do Porto Maravilha.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Roda Gigante.jpg",
-        place: "Roda gigante ",
-        state: "Rio de Janeiro",
-        description: "A Rio Star é uma das maiores rodas-gigantes da América Latina, oferecendo uma vista panorâmica única da cidade, do porto e da Baía de Guanabara.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Aquario.jpg",
-        place: "Aquário",
-        state: "Rio de Janeiro",
-        description: "O maior aquário da América do Sul, o AquaRio abriga diversas espécies marinhas e proporciona uma experiência educativa e fascinante para todas as idades.",
-        button: "Saiba Mais"
-      },
-      {
-        image: "/assets/places/Rocinha.jpg",
-        place: "Favela da Rocinha",
-        state: "Rio de Janeiro",
-        description: "O maior aquário da América do Sul, o AquaRio abriga diversas espécies marinhas e proporciona uma experiência educativa e fascinante para todas as idades.",
-        button: "Saiba Mais"
-      },
-    ]
+    ],
+    spots: [
+      'Mirante Dona Marta',
+      'Cristo Redentor',
+      'Escadaria Selarón',
+      'Arcos da Lapa',
+      'Pão de Açúcar',
+      'Parque Lage',
+      'Jardim Botânico',
+      'Praias da Zona Sul',
+      'Maracanã',
+      'Museu do Amanhã',
+      'Roda Gigante Yup Star',
+      'AquaRio',
+      'Favela da Rocinha',
+    ],
+  },
+  special: {
+    title: 'Pedido de casamento no Cristo Redentor',
+    text: 'Transporte, ingressos e toda a organização do momento mais importante da viagem — o David cuida dos bastidores para você só se preocupar com o “sim”. Também montamos experiências para aniversários e datas especiais.',
+    cta: 'Montar minha experiência',
   },
   transfer: {
+    title: 'Transfer: chegue e saia sem estresse',
+    intro: 'Motorista esperando por você no desembarque, com identificação, e carro para até 6 passageiros com bagagem.',
     cards: [
       {
-        image:"/assets/places/Transfer.jpg",
-        title: "Transfer Até 6 passageiros",
-        description: "Oferecemos transfer em veículos para até 6 passageiros.",
-        button: "Saiba Mais",
+        code: 'GIG',
+        title: 'Aeroporto do Galeão',
+        text: 'Transfer de chegada ou saída entre o Aeroporto Internacional Tom Jobim (GIG) e seu hotel ou endereço no Rio.',
+        includes: ['Receptivo com identificação no aeroporto', 'Até 6 passageiros'],
+        cta: 'Orçamento GIG',
+        whatsapp: 'transferGig',
       },
       {
-        image:"/assets/places/Receptivo.jpg",
-        title: "Receptivo com identificação no aeroporto",
-        description: "Chegue com tranquilidade! Nossa equipe estará aguardando com uma placa personalizada para garantir uma recepção rápida e confortável, levando você ao seu destino com total segurança.",
-        button: "Saiba Mais",
-
-      }
-    ]
+        code: 'SDU',
+        title: 'Aeroporto Santos Dumont',
+        text: 'Transfer de chegada ou saída entre o Santos Dumont (SDU) e seu hotel ou endereço no Rio, com o mesmo cuidado.',
+        includes: ['Receptivo com identificação no aeroporto', 'Até 6 passageiros'],
+        cta: 'Orçamento SDU',
+        whatsapp: 'transferSdu',
+      },
+    ],
   },
-  orcamento: {
-    title: "Orçamento",
-    tipoServico: "Tipo de Serviço",
-    pontosTuristicos: "Pontos Turísticos",
-    nome: "Nome",
-    origem: "Origem",
-    destino: "Destino",
-    data: "Data",
-    descricao: "Descrição",
-    submitButton: "Faça seu orçamento agora",
+  reviews: {
+    title: 'O que os clientes dizem',
+    intro: 'Avaliações reais de quem já fez o passeio, publicadas no Google.',
+    score: '5,0',
+    count: '186 avaliações no Google',
+    rateCta: 'Avaliar no Google',
+    source: 'Avaliação no Google',
+    items: [
+      {
+        quote: 'Tudo foi espetacular. David foi um anfitrião excelente, muito pontual, atencioso e sempre disposto a ajudar.',
+        name: 'Maria Alejandra Peñaranda',
+      },
+      {
+        quote: 'David é uma pessoa iluminada. Paciente, educado e solícito. Super recomendo o trabalho deste profissional.',
+        name: 'Giovana Santos',
+      },
+      { quote: 'Simplesmente o melhor atendimento para turismo que tem no Rio de Janeiro.', name: 'José' },
+      { quote: 'RJ é com essa fera braba aí. Confiança 100%.', name: 'Matheus Garcia' },
+      { quote: 'Excelente guia, educado, atencioso. Super recomendo.', name: 'Kelly Costa Dória' },
+    ],
+    footnote: 'Das 186 avaliações no Google, 185 são de 5 estrelas.',
+  },
+  about: {
+    imageAlt: 'Cristo Redentor de costas ao amanhecer, olhando para a Baía de Guanabara',
+    title: 'Olá, eu sou o David!',
+    paragraph1:
+      'Moro no Rio de Janeiro há 37 anos e trabalho com táxi e turismo há 17. Já atendi mais de 10 mil turistas — e trato cada passeio como se fosse o primeiro: pontualidade, segurança e as melhores fotos da sua viagem.',
+    paragraph2Before: 'Sou guia credenciado e motorista profissional. No Instagram, o',
+    paragraph2After: 'mostra o Rio de cima, com vídeos de drone dos lugares por onde você vai passar.',
+    facts: [
+      { value: '17 anos', label: 'de experiência com turismo' },
+      { value: '+10 mil', label: 'turistas atendidos' },
+      { value: 'Guia credenciado', label: 'e motorista profissional' },
+      { value: 'PT · EN · ES', label: 'atendimento em 3 idiomas' },
+    ],
+    follow: 'Seguir @davidriotour',
+    talk: 'Falar com o David',
+  },
+  form: {
+    title: 'Peça seu orçamento em 1 minuto',
+    intro:
+      'Preencha e envie: a mensagem chega pronta no WhatsApp do David, com tudo o que ele precisa para te responder com o valor e a disponibilidade.',
+    service: 'Tipo de serviço',
+    services: [
+      { value: 'Amanhecer + Cristo Redentor (R$ 399 por pessoa)', label: 'Amanhecer + Cristo Redentor — R$ 399/pessoa' },
+      {
+        value: 'Favela Rocinha Cultural (a partir de R$ 249 por pessoa)',
+        label: 'Favela Rocinha Cultural — a partir de R$ 249/pessoa',
+      },
+      { value: 'City Tour Privado', label: 'City Tour Privado' },
+      { value: 'Transfer — Aeroporto Galeão (GIG)', label: 'Transfer — Aeroporto Galeão (GIG)' },
+      { value: 'Transfer — Aeroporto Santos Dumont (SDU)', label: 'Transfer — Aeroporto Santos Dumont (SDU)' },
+      { value: 'Experiência especial / outro', label: 'Experiência especial / outro' },
+    ],
+    name: 'Seu nome',
+    namePlaceholder: 'Como posso te chamar?',
+    date: 'Data desejada',
+    people: 'Quantidade de pessoas',
+    peopleMore: 'Mais de 6',
+    message: 'Mensagem (opcional)',
+    messagePlaceholder: 'Ex.: hotel onde vou estar, horário do voo, alguma parada que faço questão…',
+    submit: 'Enviar pelo WhatsApp',
+    note: 'Sem compromisso: você só fecha se gostar da proposta.',
+    output: {
+      greeting: 'Oi, vim pelo site e quero um orçamento!',
+      service: 'Serviço',
+      name: 'Nome',
+      date: 'Data',
+      people: 'Pessoas',
+      message: 'Mensagem',
+    },
+  },
+  faq: {
+    title: 'Dúvidas frequentes',
+    items: [
+      {
+        q: 'Vocês buscam no hotel?',
+        a: 'Sim. Nos passeios e no transfer, a busca é na porta do seu hotel ou endereço no Rio — é só informar na reserva pelo WhatsApp.',
+      },
+      {
+        q: 'O ingresso do Cristo está incluso no Amanhecer + Cristo?',
+        a: 'Está. No valor de R$ 399 por pessoa já estão inclusos o ingresso do Cristo Redentor, o transporte com busca no hotel, o café da manhã, o guia credenciado e as fotos com câmera profissional.',
+      },
+      {
+        q: 'Por que o passeio do amanhecer sai tão cedo?',
+        a: 'Para você ver o nascer do sol no Mirante Dona Marta e chegar ao Cristo logo na abertura, sem as multidões do meio do dia — é a luz mais bonita para as fotos e a visita mais tranquila.',
+      },
+      {
+        q: 'Quantas pessoas cabem no tour privado e no transfer?',
+        a: 'Até 6 pessoas, tanto no City Tour privado quanto no transfer. Para grupos maiores, fale com o David no WhatsApp que ele monta a melhor opção.',
+      },
+      {
+        q: 'Como reservo e como pago?',
+        a: 'A reserva é feita pelo WhatsApp, direto com o David. Por lá ele confirma a data, o horário de busca e as condições de pagamento e de cancelamento para o seu passeio, tudo por escrito antes de você fechar.',
+      },
+      {
+        q: 'Vocês atendem em outros idiomas?',
+        a: 'Sim: português, inglês e espanhol. É só chamar no WhatsApp no idioma que preferir.',
+      },
+    ],
+  },
+  footer: {
+    tagline: 'Passeios privados e transfer no Rio de Janeiro, com guia credenciado e nota 5,0 no Google.',
+    toursTitle: 'Passeios',
+    tours: [
+      { label: 'Amanhecer + Cristo — R$ 399', href: '#passeios' },
+      { label: 'Favela Rocinha — a partir de R$ 249', href: '#passeios' },
+      { label: 'City Tour Privado', href: '#passeios' },
+      { label: 'Transfer GIG e SDU', href: '#transfer' },
+    ],
+    contactTitle: 'Contato',
+    whatsapp: 'WhatsApp',
+    instagram: 'Instagram',
+    google: 'Avaliações no Google: 5,0 ★',
+    base: 'Rio de Janeiro, Brasil · Guia credenciado e motorista profissional',
   },
 };
 
